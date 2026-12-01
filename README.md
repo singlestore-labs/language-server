@@ -232,7 +232,9 @@ If no database connection is configured (or the connection fails), the server fa
 | SingleStore JetBrains | JetBrains IDEs [^jb] | [Plugin](https://plugins.jetbrains.com/plugin/32345-singlestore-language-server-client/versions/stable/) | [GitHub](https://github.com/singlestore-labs/singlestore-intellij-plugin) |
 | SingleStore Emacs | Emacs | — | [GitHub](https://github.com/singlestore-labs/singlestore-emacs) |
 
-[^jb]: Supported paid IDEs: IntelliJ IDEA Ultimate, WebStorm, PyCharm Professional, GoLand, CLion, Rider, DataGrip, RubyMine.
+> **Note:** The SingleStore JetBrains and SingleStore VS Code clients have built-in language server support and do not require a separate language server instance to be running.
+
+[^jb]: Supported Community IDEs: Android Studio, CLion, Code With Me Guest, DataSpell, DataGrip, JetBrains Gateway, GoLand, IntelliJ IDEA, JetBrains Client, MPS, PhpStorm, PyCharm, Rider, RubyMine, RustRover, WebStorm.
 
 
 ## Client Requirements
@@ -378,6 +380,5 @@ If invalid, `errorToken` and `errorTokenPosition` point to the problematic token
 - `isValid: true, isComplete: true` — the query is grammatically correct and properly terminated; it can be sent to the engine as is.
 - `isValid: true, isComplete: false` — the parsed input is grammatically correct so far, but no terminating delimiter was seen. More tokens may still follow (for example, the user is still typing, or additional clauses are expected before the statement is finished).
 - `isValid: false, isComplete: *` — validation stopped at `errorToken`; `isComplete` then reflects whether the offending token happens to be an end-of-query token, and should generally be treated as "not executable".
-
 
 This method is useful for editor integrations, CI pipelines, and any tool that needs fast, offline query validation using the same grammar as the language server’s completion engine.
